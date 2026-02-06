@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YUKTI AI - Professional Code Review</title>
+
+    <meta name="description" content="AI-powered code review assistant using Yukti AI Engine (Groq LLM)">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ================= HEADER ================= -->
+
+        <header class="app-header">
+
+            <div class="logo-section">
+                <svg height="56" viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    style="width: auto;">
+                    <g stroke="var(--text-main)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="70" y1="40" x2="110" y2="90" />
+                        <line x1="150" y1="40" x2="110" y2="90" />
+                        <line x1="100" y1="90" x2="100" y2="150" />
+                        <line x1="120" y1="90" x2="120" y2="150" />
+                        <circle cx="70" cy="40" r="8" />
+                        <circle cx="150" cy="40" r="8" />
+                        <circle cx="100" cy="155" r="8" />
+                        <circle cx="120" cy="155" r="8" />
+                    </g>
+                    <text x="110" y="230" text-anchor="middle" fill="var(--text-main)" font-family="var(--font-heading)"
+                        font-size="48" font-weight="700" letter-spacing="0.08em">
+                        YUKTI
+                        <tspan font-size="40" letter-spacing="0.04em"> AI</tspan>
+                    </text>
+                </svg>
+            </div>
+
+            <div class="header-controls">
+
+                <button id="apiKeyBtn" class="icon-btn" title="API Key Settings">
+                    <span class="material-icons-round">vpn_key</span>
+                    <span id="apiKeyStatus" class="status-dot"></span>
+                </button>
+
+                <button id="themeToggle" class="icon-btn" title="Toggle Theme">
+                    <span class="material-icons-round theme-icon">light_mode</span>
+                </button>
+
+            </div>
+        </header>
+
+        <!-- ================= MAIN GRID ================= -->
+
+        <main class="dashboard-grid">
+
+            <!-- ===== LEFT PANEL ===== -->
+
+            <section class="panel input-panel">
+
+                <div class="panel-header">
+                    <h2>
+                        <span class="material-icons-round">code</span>
+                        Code Input
+                    </h2>
+
+                    <span class="badge" id="detectedLanguage">Auto-detect</span>
+                </div>
+
+                <div class="editor-container">
+                    <textarea id="codeInput" placeholder="// Paste your code here for review...
+// Language will be detected automatically."></textarea>
+                </div>
+
+                <!-- SAMPLE BUTTONS -->
+
+                <div class="panel-footer">
+
+                    <div style="margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap;">
+
+                        <button class="secondary-btn" onclick="loadSample('bubble')">
+                            <span class="material-icons-round">functions</span>
+                            Bubble Sort
+                        </button>
+
+                        <button class="secondary-btn" onclick="loadSample('security')">
+                            <span class="material-icons-round">security</span>
+                            SQL Risk
+                        </button>
+
+                        <button class="secondary-btn" onclick="loadSample('naming')">
+                            <span class="material-icons-round">abc</span>
+                            Bad Naming
+                        </button>
+
+                    </div>
+
+                    <button id="reviewBtn" class="primary-btn">
+                        <span class="material-icons-round">auto_awesome</span>
+                        Start Review
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- ===== RIGHT PANEL ===== -->
+
+            <section class="panel output-panel">
+
+                <!-- ===== TABS ===== -->
+
+                <div class="tabs-header">
+
+                    <button class="tab-btn active" data-tab="issues">
+                        <span class="material-icons-round">bug_report</span>
+                        Issues
+                    </button>
+
+                    <button class="tab-btn" data-tab="suggestions">
+                        <span class="material-icons-round">lightbulb</span>
+                        Suggestions
+                    </button>
+
+                    <button class="tab-btn" data-tab="improved">
+                        <span class="material-icons-round">code_off</span>
+                        Improved Code
+                    </button>
+
+                    <button class="tab-btn" data-tab="complexity">
+                        <span class="material-icons-round">speed</span>
+                        Complexity
+                    </button>
+
+                    <button class="tab-btn" data-tab="testcases">
+                        <span class="material-icons-round">checklist</span>
+                        Test Cases
+                    </button>
+
+                    <button class="tab-btn" data-tab="security">
+                        <span class="material-icons-round">security</span>
+                        Security
+                    </button>
+
+                    <button class="tab-btn" data-tab="health">
+                        <span class="material-icons-round">monitor_heart</span>
+                        Code Health
+                    </button>
+
+                    <button class="tab-btn" data-tab="optimize">
+                        <span class="material-icons-round">bolt</span>
+                        Optimize
+                    </button>
+
+                    <button class="tab-btn" data-tab="interview">
+                        <span class="material-icons-round">quiz</span>
+                        Interview
+                    </button>
+
+                    <button class="tab-btn" data-tab="explanation">
+                        <span class="material-icons-round">school</span>
+                        Explain
+                    </button>
+
+                </div>
+
+                <!-- ===== TAB CONTENT ===== -->
+
+                <div class="tabs-content">
+
+                    <!-- EMPTY STATE -->
+
+                    <div id="emptyState" class="empty-state">
+
+                        <span class="material-icons-round large-icon">analytics</span>
+
+                        <h3>Ready to Analyze</h3>
+
+                        <p>
+                            Paste your code on the left and hit "Start Review"
+                            to get expert insights powered by Yukti AI Engine.
+                        </p>
+
+                    </div>
+
+                    <!-- LOADER -->
+
+                    <div id="loadingState" class="loading-state hidden">
+                        <div class="spinner"></div>
+                        <p>Analyzing code structure...</p>
+                    </div>
+
+                    <!-- OUTPUT PANES -->
+
+                    <div id="issues" class="tab-pane hidden"></div>
+
+                    <div id="suggestions" class="tab-pane hidden"></div>
+
+                    <div id="improved" class="tab-pane hidden">
+
+                        <div class="code-actions">
+
+                            <button class="secondary-btn copy-btn" data-target="improvedCodeContent">
+
+                                <span class="material-icons-round">content_copy</span>
+                                Copy Code
+                            </button>
+
+                            <button id="diffToggleBtn" class="secondary-btn">
+                                <span class="material-icons-round">difference</span>
+                                Show Diff
+                            </button>
+
+                            <button class="secondary-btn" onclick="downloadReport()">
+
+                                <span class="material-icons-round">download</span>
+                                Download Report
+                            </button>
+
+                        </div>
+
+                        <div id="improvedCodeContent" class="markdown-body"></div>
+
+                    </div>
+
+                    <div id="complexity" class="tab-pane hidden"></div>
+
+                    <div id="testcases" class="tab-pane hidden"></div>
+
+                    <div id="testcases" class="tab-pane hidden"></div>
+
+                    <!-- NEW AI FEATURES -->
+
+                    <div id="security" class="tab-pane hidden"></div>
+
+                    <div id="health" class="tab-pane hidden"></div>
+
+                    <div id="optimize" class="tab-pane hidden"></div>
+
+                    <div id="interview" class="tab-pane hidden"></div>
+
+                    <div id="explanation" class="tab-pane hidden"></div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ============ API MODAL ============ -->
+
+    <div id="apiModal" class="modal-overlay hidden">
+
+        <div class="modal">
+
+            <div class="modal-header">
+                <h3>Groq API Configuration</h3>
+
+                <button class="close-modal">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <p>
+                    To use Yukti AI, you need a Groq API Key.
+                    Your key is stored locally in your browser.
+                </p>
+
+                <div class="input-group">
+                    <label>Groq API Key</label>
+
+                    <input type="password" id="apiKeyInput" placeholder="gsk_...">
+                </div>
+
+                <div class="input-group" style="margin-top: 1rem;">
+
+                    <a href="https://console.groq.com/keys" target="_blank" class="link">
+
+                        Get an API Key
+
+                        <span class="material-icons-round" style="font-size: 14px;">
+                            open_in_new
+                        </span>
+
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button id="saveKeyBtn" class="primary-btn">
+                    Save Key
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- TOAST -->
+
+    <div id="toast" class="toast hidden">
+        Notification message
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
